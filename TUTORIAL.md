@@ -69,8 +69,9 @@ On `ads.northlight.example`, Settings → Modules:
 1. Install **Marketing**. On its card, allow the host `admin.mosslane.example`. Add a row to
    `mk_properties`: name `Moss Lane Nurseries`, address `https://admin.mosslane.example`, and the
    link token. Within a minute, `contacted_at` is filled and `problem` is empty.
-2. Install **Google ads**. It asks to reach `googleads.googleapis.com` and `oauth2.googleapis.com`
-   only, and to build applications (for the portal, step 15).
+2. Install **Google ads** as an npm package, `@saltcorn/feldspar-google-ads`. It asks to reach
+   `googleads.googleapis.com` and `oauth2.googleapis.com` only, and to build applications (for the
+   portal, step 15).
 3. Open Google ads' settings:
 
    | Setting | Value |

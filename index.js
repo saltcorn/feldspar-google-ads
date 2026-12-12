@@ -1,7 +1,6 @@
-// **Google ads** — the module `@saltcorn/feldspar-google-ads` (TODO-google-ads.md): Google Search
-// and Display ads run by an agency for its clients, from the marketing instance. Developed here,
-// and moved to its own repository before anything is merged (GA18), so nothing in it imports from
-// this repository or from Meta ads.
+// **Google ads** — the module `@saltcorn/feldspar-google-ads`: Google Search, Display, Performance
+// Max and Demand Gen ads run by an agency for its clients, from the marketing instance. It uses only
+// Feldspar's public module API and imports nothing but its own files.
 //
 // The parts:
 // - `settings.js`: the module's settings — the Google Ads API's address and version, the Cloud

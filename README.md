@@ -63,9 +63,10 @@ routes, a `csp` suggestion and `apps: build`).
 ## Installing
 
 1. Install **Marketing** first (Modules → install from npm `@saltcorn/feldspar-marketing`).
-2. Install **Google ads**. It asks to reach `googleads.googleapis.com` and `oauth2.googleapis.com`,
-   and nothing else, and to build applications (`apps: build`), to write the client portal into one
-   when an admin asks.
+2. Install **Google ads**: type *JavaScript — npm package*, package name
+   `@saltcorn/feldspar-google-ads`. It asks to reach `googleads.googleapis.com` and
+   `oauth2.googleapis.com`, and nothing else, and to build applications (`apps: build`), to write
+   the client portal into one when an admin asks.
 3. Open its settings, set the access level and the manager account, and **save them once**, even if
    you change nothing else. The module may read only the tables its saved settings name, so until
    they are saved it reads none, and its card lists nothing under **Reads**. After saving, the card
@@ -1128,7 +1129,7 @@ Moving to a new version:
 
 ## Development
 
-In the module's folder:
+In a clone of this repository:
 
 ```
 npm test          # node --test test/*.test.mjs

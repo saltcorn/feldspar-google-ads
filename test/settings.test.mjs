@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const plugin = require("../index.js");
@@ -16,7 +16,13 @@ test("the manifest names the package, and asks only for Google's API and token h
   const pkg = json("../package.json");
   assert.equal(manifest.name, pkg.name);
   assert.equal(manifest.name, "@saltcorn/feldspar-google-ads");
-  assert.equal(pkg.private, true);
+  // Published to npm from its own repository: not private, and shipping what an install needs.
+  assert.equal(pkg.private, undefined);
+  assert.equal(pkg.repository.url, "git+https://github.com/saltcorn/feldspar-google-ads.git");
+  for (const f of ["*.js", "feldspar-module.json", "README.md", "TUTORIAL.md", "LICENSE"]) {
+    assert.ok(pkg.files.includes(f), f);
+  }
+  assert.ok(existsSync(new URL("../LICENSE", import.meta.url)));
   // apps: build writes the client portal into an application an admin made (GA16.3).
   assert.deepEqual(manifest.permissions, { net: ["googleads.googleapis.com", "oauth2.googleapis.com"], apps: ["build"] });
   assert.deepEqual(manifest.installs, []);
